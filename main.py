@@ -1,38 +1,26 @@
-from src import complexity, invariants, recursion
 
-def menu():
-    while True:
-        print(
-            "========================\n"
-                "ALGOLAB\n"
-        "========================"
-        )
-        print()
-        print("1. Analayse de complexité")
-        print("2. Visualisation de récursivité")
-        print("3. Étude des invariants")
-        print("4. Quitter")
+import os
+import subprocess
+import sys
 
-        choix = input("Votre choix : ")
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-        if choix == "1":
-            print("Analyse de complexité")
-            complexity.run()
 
-        elif choix == "2":
-            print("Visualisation de récursivité")
-            recursion.run()
+def main():
+    if os.name != "nt":
+        raise OSError("Windows is required.")
 
-        elif choix == "3":
-            print("Étude des invariants")
-            invariants.run()
+    subprocess.Popen(
+        [
+            sys.executable,
+            "-u",
+            "-m",
+            "src.app"
+        ],
+        cwd=PROJECT_DIR,
+        creationflags=subprocess.CREATE_NEW_CONSOLE
+    )
 
-        elif choix == "4":
-            print("Fermeture d'AlgoLab")
-            break
-
-        else:
-            print("Choix invalide")
 
 if __name__ == "__main__":
-    menu()
+    main()
